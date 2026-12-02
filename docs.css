@@ -27,7 +27,7 @@ kbd + kbd { margin-left: 4px; }
 .manual { max-width: 46rem; min-width: 0; }
 
 /* ---------- Rail: the thread, one node per topic ---------- */
-.rail { position: sticky; top: 92px; max-height: calc(100vh - 112px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 4px 4px 24px 0; }
+.rail { position: sticky; top: 92px; max-height: calc(100vh - 112px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 8px 4px 24px 12px; margin-left: -12px; }
 .rail-toggle { display: none; }
 .rail-nav { position: relative; --fill: 0px; }
 .rail-nav::before { content: ""; position: absolute; left: 6px; top: var(--t, 30px); bottom: var(--b, 12px); border-left: 1.5px dashed var(--separator-strong); }
