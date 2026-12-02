@@ -16,7 +16,7 @@ ENV PORT=8080
 ENV NGINX_ENVSUBST_FILTER=^PORT$
 
 COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
-COPY --from=build /app/*.html /app/*.css /app/site.js /app/landing.js /app/docs.js /app/version.txt /usr/share/nginx/html/
+COPY --from=build /app/*.html /app/*.css /app/site.js /app/story.js /app/landing.js /app/docs.js /app/version.txt /usr/share/nginx/html/
 COPY --from=build /app/assets/ /usr/share/nginx/html/assets/
 
 EXPOSE 8080

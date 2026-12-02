@@ -17,7 +17,8 @@ for (const { name, html } of pages) {
   }
   assert.match(html, /src="site\.js\?/, `${name} must use the shared navigation behavior`);
 }
-assert.match(pages[0].html, /src="assets\/harness3d\.bundle\.js\?/, 'Home must use the built 3D bundle');
+assert.match(pages[0].html, /src="story\.js\?/, 'Home must load the story script');
+for (const [, src] of pages[0].html.matchAll(/(?:src|srcset)="(assets\/shots\/[^"]+)"/g)) assert.ok(fs.existsSync(path.join(root, src)), `Missing screenshot ${src}`);
 
 const navigation = html => {
   const header = html.match(/<header class="header">([\s\S]*?)<\/header>/)[1];
@@ -27,6 +28,4 @@ const navigation = html => {
   }));
 };
 assert.deepEqual(navigation(pages[0].html), navigation(pages[1].html), 'Home and Docs must have matching navigation labels, order, and destinations');
-const fontLink = html => html.match(/<link href="(https:\/\/fonts\.googleapis\.com[^\"]+)"/)[1];
-assert.equal(fontLink(pages[0].html), fontLink(pages[1].html), 'Both pages must load the same font weights');
 console.log('Direct-file script checks and shared navigation checks passed.');

@@ -1,268 +1,362 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Documentation — Continuum</title>
-<meta name="description" content="Get started with Continuum. Learn about Agents, visual design, models, scheduled work, reusable tools and the outputs you can create.">
-<meta name="theme-color" content="#090f1d">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="color.css?v=system-4">
-<link rel="stylesheet" href="docs-color.css?v=system-4">
-<link rel="stylesheet" href="harness.css?v=system-6">
-<script src="site.js?v=system-4" defer></script>
-<script src="docs.js?v=system-4" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Continuum works — Documentation</title>
+  <meta name="description" content="The Continuum manual: setting up, chats and approvals, files and A2UI interfaces, the code editor, subagents, the A2A Agents hub and custom dashboards, MCP connections, Continuum Design and recovery.">
+  <meta name="theme-color" content="#eceef1">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Inline&family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="story.css?v=2">
+  <link rel="stylesheet" href="docs.css?v=3">
+  <script src="site.js?v=system-4" defer></script>
+  <script src="docs.js?v=3" defer></script>
 </head>
-<body class="docs-page">
-<a class="skip-link" href="#docs-main">Skip to documentation</a>
-<header class="header">
-  <div class="nav-shell wrap">
-    <a class="brand" href="index.html#top" aria-label="Continuum home"><svg class="brand-mark" viewBox="0 0 40 30" aria-hidden="true"><path d="M20 15C15 6 4 4 4 15s11 9 16 0 16-11 16 0-11 9-16 0"/></svg>continuum<span class="brand-period">.</span></a>
-    <nav class="nav-links" id="navigation" aria-label="Main navigation"><a href="index.html#overview">Overview</a><a href="index.html#capabilities">Capabilities</a><a href="index.html#apps">Continuum apps</a><a href="docs.html" aria-current="page">Documentation</a></nav>
-    <a class="button nav-download" href="index.html#download">Get Continuum <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><span></span><span></span></button>
-  </div>
-  <div class="scroll-progress" aria-hidden="true"></div>
-</header>
-<div class="docs-layout">
-  <aside class="docs-sidebar"><button class="docs-menu-toggle" type="button" aria-expanded="false" aria-controls="docs-navigation"><span>Browse the guide</span><span aria-hidden="true">＋</span></button><div id="docs-navigation"><a class="docs-sidebar-home" href="#docs-main"><span class="status-dot"></span> THE CONTINUUM FIELD GUIDE</a><div class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><label class="visually-hidden" for="docs-search-input">Search documentation</label><input id="docs-search-input" type="search" placeholder="Find something…" autocomplete="off"><kbd aria-hidden="true">/</kbd></div><nav aria-label="Documentation topics"><div class="docs-nav-group"><p>GETTING STARTED</p><a href="#what" data-doc-link="what"><span>01</span>Meet Continuum</a><a href="#session" data-doc-link="session"><span>02</span>Your first session</a><a href="#models" data-doc-link="models"><span>03</span>Models & access</a></div><div class="docs-nav-group"><p>WORKING IN CONTINUUM</p><a href="#agents" data-doc-link="agents"><span>04</span>Agents & groups</a><a href="#scheduled" data-doc-link="scheduled"><span>05</span>Scheduled work</a><a href="#create" data-doc-link="create"><span>06</span>Creating outputs</a><a href="#design" data-doc-link="design"><span>07</span>Continuum Design</a><a href="#live" data-doc-link="live"><span>08</span>Live & computer use</a></div><div class="docs-nav-group"><p>GOING FURTHER</p><a href="#extend" data-doc-link="extend"><span>09</span>Skills, apps & workflows</a><a href="#builders" data-doc-link="builders"><span>10</span>For builders</a><a href="#limits" data-doc-link="limits"><span>11</span>Setup & limitations</a><a href="#summary" data-doc-link="summary"><span>12</span>The short version</a></div></nav><div class="docs-sidebar-bottom"><a href="https://github.com/BuildItCode/OmniStack" target="_blank" rel="noopener noreferrer">Explore on GitHub <span>↗</span></a><a href="mailto:build.it.code@gmail.com?subject=Continuum%20support">Get in touch <span>↗</span></a></div></div></aside>
-  <main class="docs-main" id="docs-main">
-    <div class="docs-breadcrumb"><span>Documentation</span><span>/</span> Product guide <span class="docs-guide-status"><i class="status-dot"></i> DESKTOP APP</span></div>
-    <section class="docs-hero" aria-labelledby="docs-title"><p class="eyebrow">THE OPEN AI HARNESS</p><h1 id="docs-title">Continuum,<br><span class="serif-word">explained.</span></h1><p>Models, tools, and Agents. One system.<br>Get to know your Agents, connect your tools, and give your work a place to continue.</p><div class="docs-hero-meta"><span>12 topics</span><span>Windows & macOS</span><span>Your models. Your tools.</span></div><div class="docs-chip" aria-hidden="true"><i></i><i></i><i></i><span>∞</span></div></section>
-    <div class="docs-quickstarts" aria-label="Suggested starting points"><a href="#session"><span>01 / START</span><h2>Your first session <b>↗</b></h2><p>From an idea to a useful result.</p></a><a href="#models"><span>02 / CONNECT</span><h2>Bring your models <b>↗</b></h2><p>Hosted providers or local servers.</p></a><a href="#design"><span>03 / CREATE</span><h2>Connect Design <b>↗</b></h2><p>A separate app for editable designs.</p></a></div>
-    <div class="docs-search-status" id="docs-search-status" role="status" hidden></div>
-    <div class="docs-empty" id="docs-empty" hidden><h2>No matching topics.</h2><p>Try “design”, “models”, “memory” or “schedule”.</p><button class="button nav-download" type="button" id="clear-docs-search">Clear search</button></div>
-    <article class="docs-body" aria-label="Continuum product guide"><section class="doc-section" data-doc-section="what" aria-labelledby="what"><p class="doc-section-number">GUIDE / 01</p><h2 id="what">What Continuum is<a class="heading-anchor" href="#what" aria-label="Link to What Continuum is">#</a></h2><p>
-        <strong>Continuum is a desktop home for AI Agents that research, build, use tools and carry work
-        forward across conversations and scheduled jobs — with your models and files.</strong>
-      </p>
-      <p>
-        Continuum gives AI work a place to continue. Start a conversation with Main or a specialist Agent,
-        bring several Agents into a group, and work with real files, repositories and connected services.
-        Agents can research a question, change code, create a presentation, build an editable design through the connected Continuum Design app or
-        explain data interactively. Useful methods become Skills; missing tools can become reusable
-        Agent apps.
-      </p>
-      <p>
-        The app and its execution engine run on your machine, and the desktop host stores and executes work
-        locally. Requests go to the models and services you configure, which may be hosted providers or
-        local model servers — so local storage does not imply that every operation stays offline.
-      </p></section>
-<section class="doc-section" data-doc-section="session" aria-labelledby="session"><p class="doc-section-number">GUIDE / 02</p><h2 id="session">A typical session<a class="heading-anchor" href="#session" aria-label="Link to A typical session">#</a></h2><ol class="docs-steps">
-        <li><strong>Choose an Agent.</strong> Open New chat, pick Main or a specialist, and attach the files, references or apps the work needs. The conversation keeps its selected Agent.</li>
-        <li><strong>Describe the result.</strong> Ask for research, a code change, a deck, a visualization or an editable design through the connected Continuum Design app. Follow tool activity and review the output as it arrives.</li>
-        <li><strong>Keep what works.</strong> Reopen saved outputs, turn a method into a Skill, or reuse an Agent app instead of describing the same tool again.</li>
-        <li><strong>Give ongoing work a home.</strong> Use the clock in the navigation rail to plan scheduled work. Review the proposed outcome, settings and permissions, then manage it in Activity.</li>
-        <li><strong>Return to the result.</strong> Inspect progress and evidence, resume interrupted work, or ask a conversation to explain a job's saved outcome and data.</li>
-      </ol></section>
-<section class="doc-section" data-doc-section="models" aria-labelledby="models"><p class="doc-section-number">GUIDE / 03</p><h2 id="models">Choose your models and keep control of access<a class="heading-anchor" href="#models" aria-label="Link to Choose your models and keep control of access">#</a></h2><p>
-        Connect providers such as OpenAI and Anthropic, compatible endpoints, or local servers such as
-        Ollama and LM Studio. Configure each Agent's model and the available thinking and vision settings.
-        Tools and model capabilities depend on the selected provider, model and configuration.
-      </p>
-      <p>
-        Permissions are enforced by the desktop host. File access, shell operations, connected tools, app
-        secrets and computer control follow their relevant grants and approval rules. Review the requested
-        access, keep useful capabilities enabled, and change or revoke grants when your needs change.
-      </p>
-      <p>
-        An installation can be restricted by a managed configuration: it can limit adding new providers,
-        MCP servers, Agent apps, shell commands or computer use while leaving existing resources usable,
-        editable and removable. A capability a policy withdraws is removed from what the model can call
-        rather than left in place to fail.
-      </p></section>
-<section class="doc-section" data-doc-section="agents" aria-labelledby="agents"><p class="doc-section-number">GUIDE / 04</p><h2 id="agents">Agents and groups<a class="heading-anchor" href="#agents" aria-label="Link to Agents and groups">#</a></h2><p>
-        <strong>Main</strong> is an editable built-in Agent that can help you find and understand your saved
-        chats, scheduled work and results. Create other Agents for the work you repeat: a researcher, a
-        release engineer, a writer or a product reviewer. Give each a model and standing instructions so
-        your preferred approach travels with the Agent.
-      </p>
-      <p>
-        With memory enabled, an Agent can retain useful facts, decisions and procedures across its work.
-        Its private memories and learned Skills belong to that Agent. Settings lets you inspect what it has
-        learned, follow its sources and activity, review recorded job outcomes, and forget selected
-        memories or clear its memory.
-      </p>
-      <p>
-        <strong>Group chats</strong> give Main and your specialists a shared transcript. Main coordinates
-        assignments; Agents report progress and ask questions where you can see them. Address a member with
-        an @mention and follow who is working or waiting.
-      </p>
-      <p>
-        Choose <strong>Incognito</strong> when creating a chat to exclude it from cross-chat knowledge and
-        Agent learning. The conversation remains in local history. Incognito is a knowledge boundary, not a
-        promise of anonymous requests to an external provider.
-      </p></section>
-<section class="doc-section" data-doc-section="scheduled" aria-labelledby="scheduled"><p class="doc-section-number">GUIDE / 05</p><h2 id="scheduled">Scheduled work that keeps its progress<a class="heading-anchor" href="#scheduled" aria-label="Link to Scheduled work that keeps its progress">#</a></h2><p>
-        Describe an outcome and let Continuum draft a plan with criteria, an execution approach and
-        notification preferences. Use it for a job you run once or work that repeats, such as collecting
-        data, checking a condition or preparing a regular brief. Advanced settings let you adjust the
-        Agent, strategy, schedule and constraints.
-      </p>
-      <p>
-        Runs record progress, evidence, budget use and checkpoints. They can wait for your input and resume
-        supported interrupted work. Execution budgets remain visible, and extensions require your decision.
-        Notifications can call attention to completion or meaningful changes.
-      </p>
-      <p>
-        Find jobs in <strong>Activity › Scheduled work</strong>. Search the collection, run or resume a job,
-        stop its work and schedule, open its conversation, or archive it. Compact cards show status and a
-        result preview; expand a job's instructions, configuration and run activity when you need the
-        detail.
-      </p>
-      <p>
-        Ask about saved outcomes from a conversation. For a compatible completed result,
-        <strong>Explore result</strong> starts a linked conversation with a concise record of the job's
-        objective, outcome and evidence, preserving its Agent and model selection.
-      </p>
-      <div class="docs-callout">
-        <p>
-          A job you run once is as valid as a recurring one — a schedule is optional. Scheduled execution
-          runs through the desktop host, so keep it running for jobs to execute, and make sure the
-          connected sources, credentials and permissions a job needs are still available.
-        </p>
-      </div></section>
-<section class="doc-section" data-doc-section="create" aria-labelledby="create"><p class="doc-section-number">GUIDE / 06</p><h2 id="create">What you can create<a class="heading-anchor" href="#create" aria-label="Link to What you can create">#</a></h2><h3>Research and coding</h3>
-      <p>
-        Gather sources, compare findings and produce a report with evidence you can inspect. For code, work
-        against a real folder or repository: inspect files, make changes, run commands and tests, and review
-        the result. The in-app browser can sit beside the conversation for browsing and previewing work.
-      </p>
-      <p class="quote">“Find why this test fails, fix the cause, run the relevant checks and show me what changed.”</p>
+<body class="docs" id="top">
+  <a class="skip-link" href="#manual">Skip to the manual</a>
 
-      <h3>Presentations and interactive explanations</h3>
-      <p>
-        Build a deck from ready source material, or ask for research and an outline to review first. Present
-        it or export to PPTX, and save a visual style for future decks. Ask for an interactive
-        visualization when a chart, slider, simulation or comparison would make an idea easier to
-        understand.
-      </p>
-      <p>
-        Outputs stay connected to their conversation: <strong>Outputs</strong>, <strong>Tools</strong>,
-        <strong>Preview</strong> and <strong>Activity</strong> share the right sidebar, so you can inspect a
-        file, use a live app card or browse a page while the conversation stays available. Reopen or export
-        supported outputs, and use Show in folder for files that belong in another application.
-      </p></section>
-<section class="doc-section" data-doc-section="design" aria-labelledby="design"><p class="doc-section-number">GUIDE / 07</p><h2 id="design">Continuum Design<a class="heading-anchor" href="#design" aria-label="Link to Continuum Design">#</a></h2><p>
-        <strong>Continuum Design is a separate Continuum app</strong> with its own editor, installer and
-        design files. Create and edit shapes, text, layouts and components directly in Design, or connect
-        it to an existing Continuum chat to work with an Agent. Your editable files stay in the Design app.
-        Find its macOS and Windows downloads in <a href="index.html#apps">Continuum apps</a>.
-      </p>
-      <ol class="docs-steps">
-        <li><strong>Open Continuum Design.</strong> In Design’s Settings, enable its MCP server.</li>
-        <li><strong>Connect from Continuum.</strong> Open Settings &gt; MCP and add the Continuum Design preset.</li>
-        <li><strong>Add the bearer token.</strong> Copy the token from Design’s Settings &gt; Connect an agent, then paste it into the connection in Continuum.</li>
-        <li><strong>Create from chat.</strong> Keep Design open with its MCP server running, then ask an Agent in an existing Continuum chat to create or edit your design.</li>
-      </ol>
-      <p>
-        Continuum also keeps reusable design-system artifacts with tokens, typography, components and
-        examples, so later work can reuse those visual foundations.
-      </p>
-      <figure class="docs-design-figure"><a href="assets/continuum-design-editor.png" target="_blank" rel="noopener" aria-label="Open full design editor screenshot"><img src="assets/continuum-design-editor.png" width="2880" height="1704" loading="lazy" alt="The standalone Continuum Design app with a layers sidebar, desktop and mobile artboards, drawing tools and a properties inspector."></a><figcaption>The separate Continuum Design app. <a href="assets/continuum-design-editor.png" target="_blank" rel="noopener">View full screenshot ↗</a></figcaption></figure>
-      <div class="docs-callout"><p><strong>Keep refining the result.</strong> Select layers on the canvas, adjust their size and appearance, and work with reusable components. Use the prototype controls to connect screens with actions.</p></div></section>
-<section class="doc-section" data-doc-section="live" aria-labelledby="live"><p class="doc-section-number">GUIDE / 08</p><h2 id="live">Talk through the work, or let the Agent operate it<a class="heading-anchor" href="#live" aria-label="Link to Talk through the work, or let the Agent operate it">#</a></h2><p>
-        <strong>Live</strong> brings voice, screen sharing and spoken replies into the same conversation.
-        Choose the channels you need, type when convenient, and use the compact Live card while keeping
-        another application in view. Screen-assisted turns require a configured vision-capable model.
-      </p>
-      <p>
-        The Agent can use browser tools and connected services. <strong>Computer use</strong> adds screen
-        inspection and mouse or keyboard actions when the work requires them. Real computer input uses a
-        distinct permission handover; in Live, that approval lasts for the session. You can interrupt, and
-        control is released when the session ends.
-      </p>
-      <p class="quote">“Look at this screen, explain what needs changing, and help me make the edit.”</p>
+  <header class="header">
+    <div class="nav-shell wrap">
+      <a class="brand" href="index.html#top" aria-label="Continuum home"><svg class="brand-mark" viewBox="0 0 40 30" aria-hidden="true"><path d="M20 15C15 6 4 4 4 15s11 9 16 0 16-11 16 0-11 9-16 0"/></svg>continuum</a>
+      <nav class="nav-links" id="navigation" aria-label="Main navigation"><a href="index.html#overview">Overview</a><a href="index.html#capabilities">Capabilities</a><a href="index.html#apps">Continuum apps</a><a href="docs.html" class="is-current" aria-current="page">Documentation</a></nav>
+      <a class="button nav-download" href="index.html#download">Get Continuum</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><span></span><span></span></button>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
 
-      <h3 id="mobile-testing">Mobile app testing</h3>
-      <p>
-        For developers, mobile app testing connects to a configured Appium server to operate Android
-        emulators or iOS Simulators and collect screenshot and assertion evidence. Android needs its
-        emulator and drivers; iOS Simulator needs a Mac with Xcode. This integration has mock coverage, so
-        native device acceptance must be verified separately. Configuration lives in the repository's
-        mobile emulator testing setup guide.
-      </p></section>
-<section class="doc-section" data-doc-section="extend" aria-labelledby="extend"><p class="doc-section-number">GUIDE / 09</p><h2 id="extend">Extend the way your Agents work<a class="heading-anchor" href="#extend" aria-label="Link to Extend the way your Agents work">#</a></h2><div class="table docs-table">
-        <div class="t-row t-head"><span>Use</span><span>When you need it</span><span>Example request</span></div>
-        <div class="t-row">
-          <span class="t-name">Skills</span>
-          <span>Reusable knowledge and instructions, optionally invoked with a slash command.</span>
-          <span class="t-ex">“Save our release review method as /release-audit.”</span>
-        </div>
-        <div class="t-row">
-          <span class="t-name">Agent apps</span>
-          <span>A persistent tool with code, service access and an optional interactive UI.</span>
-          <span class="t-ex">“Build a tool that queries our analytics API and charts retention.”</span>
-        </div>
-        <div class="t-row">
-          <span class="t-name">MCP connections</span>
-          <span>Tools supplied by a connected server.</span>
-          <span class="t-ex">“Connect this MCP server so we can use its tools here.”</span>
-        </div>
-        <div class="t-row">
-          <span class="t-name">Workflows</span>
-          <span>A saved sequence of actions, decisions and checks.</span>
-          <span class="t-ex">“Create a release workflow that stops when verification fails.”</span>
-        </div>
+  <main id="main">
+    <section class="docs-hero wrap" aria-labelledby="docs-title">
+      <h1 id="docs-title"><span class="line"><span>How Continuum</span></span><span class="line"><span>works.</span></span></h1>
+      <p class="docs-lede">What the desktop app does, where each part lives, and what happens between pressing Send and the finished result.</p>
+      <div class="docs-search" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <label class="sr-only" for="docs-q">Search the manual</label>
+        <input id="docs-q" type="search" placeholder="Search the manual, for example MCP, dashboard or recover" autocomplete="off" spellcheck="false">
+        <kbd aria-hidden="true">/</kbd>
       </div>
-      <p>
-        Skills capture a method. Agent apps provide a tool. Workflows record a process. Scheduled work gives
-        an objective an execution history and, when needed, a cadence. You can combine them without losing
-        the original conversation or saved result. Agent apps can use approved network, file, shell and
-        secret access, including the dependencies their work needs; global apps are available across chats,
-        and you control app enablement and capability grants.
-      </p></section>
-<section class="doc-section" data-doc-section="builders" aria-labelledby="builders"><p class="doc-section-number">GUIDE / 10</p><h2 id="builders">For builders: an extensible agent harness<a class="heading-anchor" href="#builders" aria-label="Link to For builders: an extensible agent harness">#</a></h2><p>
-        Under the desktop experience is a shared execution engine for conversations and durable jobs. Eight
-        strategies support interactive work, coding, planning with workers, research, monitoring, computer
-        use, saved workflows and artifact building. Tools, capabilities and model providers can be extended
-        without creating a separate execution system for every feature.
-      </p>
-      <ul class="docs-list">
-        <li><strong>interactive</strong> — the everyday conversation loop.</li>
-        <li><strong>coding</strong> — work against a repository with verification.</li>
-        <li><strong>planner-worker</strong> — a queue of bounded stages with checkpoints.</li>
-        <li><strong>workflow</strong> — execution of a saved workflow graph.</li>
-        <li><strong>research</strong> — sourced investigation.</li>
-        <li><strong>monitoring</strong> — repeated checks of a condition.</li>
-        <li><strong>computer-use</strong> — screen inspection and real input.</li>
-        <li><strong>artifact-build</strong> — producing a durable artifact.</li>
-      </ul>
-      <p>
-        We describe Continuum as <strong>the open AI harness</strong>. Paired with the plain explanation:
-        Continuum connects your models, tools and files, and manages how Agents use them to carry out work.
-      </p>
-      <p>
-        A <strong>Mission</strong> is the engineering name for what the interface calls scheduled work, and
-        the shared run kernel is the single executor for durable runs. Conversation streaming stays in the
-        chat engine; durable orchestration belongs to the run kernel, with no third loop, and a Workspace
-        remains a composition of a conversation, jobs and apps rather than another executor.
-      </p></section>
-<section class="doc-section" data-doc-section="limits" aria-labelledby="limits"><p class="doc-section-number">GUIDE / 11</p><h2 id="limits">What to keep in mind<a class="heading-anchor" href="#limits" aria-label="Link to What to keep in mind">#</a></h2><ul class="docs-list">
-        <li><strong>Local storage is not offline execution.</strong> The model and services you choose determine where requests are processed.</li>
-        <li><strong>Setup sits next to the capability.</strong> Continuum Design needs its separate app and MCP connection for Agent editing; scheduled work needs the desktop host running; screen-assisted Live turns need a configured vision-capable model; iOS Simulator testing needs a Mac with Xcode.</li>
-        <li><strong>Provider access, external services and local runtimes have their own requirements</strong> and their own usage terms. Continuum does not remove model costs.</li>
-        <li><strong>Capabilities vary by model.</strong> Thinking and vision settings are per-model configuration, not guarantees.</li>
-        <li><strong>Grants stay yours.</strong> App capability grants, computer-control handovers and scheduled-work permissions can be changed or revoked at any time.</li>
-        <li><strong>Examples describe work you can request</strong> — not guaranteed outcomes. You review plans and results as they arrive.</li>
-      </ul></section>
-<section class="doc-section" data-doc-section="summary" aria-labelledby="summary"><p class="doc-section-number">GUIDE / 12</p><h2 id="summary">The one-paragraph version<a class="heading-anchor" href="#summary" aria-label="Link to The one-paragraph version">#</a></h2><div class="docs-callout">
-        <p>
-          Continuum is a desktop app for working with AI Agents across research, coding, design and
-          automation. Choose your models, shape specialist Agents, and connect the files and services they
-          need. Create reports, presentations and interactive outputs in conversation, and editable designs through the connected Continuum Design app.
-          Build reusable tools and Skills, or plan scheduled work that records progress and results you can
-          return to. Inspect the work, manage access, and decide when to continue or stop.
-        </p>
-      </div></section></article>
-    <section class="docs-support"><div><p class="eyebrow">HELP KEEP IT MOVING</p><h2>A coffee for the next build.</h2><p>If Continuum helps you create, you can support its development.</p></div><a class="button coffee-button" href="https://buymeacoffee.com/nickpsarakis" target="_blank" rel="noopener noreferrer">Buy Me a Coffee <span>↗</span></a></section>
-    <footer class="docs-footer"><span>© 2026 Continuum</span><a href="index.html">Back to the website ↗</a><a href="#docs-main">Back to top ↑</a></footer>
+      <p class="docs-status" id="docs-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <div class="docs-grid wrap" id="manual">
+      <aside class="rail" aria-label="Topics">
+        <button class="rail-toggle" type="button" aria-expanded="false" aria-controls="rail-list"><span>Topics</span><b data-rail-current>What Continuum is</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+        <nav class="rail-nav" id="rail-list" aria-label="Manual topics">
+          <span class="rail-fill" aria-hidden="true"></span>
+          <p class="rail-group">Start</p>
+          <ol>
+            <li><a href="#what"><i></i>What Continuum is</a></li>
+            <li><a href="#install"><i></i>Install and set up</a></li>
+            <li><a href="#first-chat"><i></i>Your first chat</a></li>
+            <li><a href="#approvals"><i></i>Approvals</a></li>
+          </ol>
+          <p class="rail-group">Make</p>
+          <ol>
+            <li><a href="#files"><i></i>Files and revisions</a></li>
+            <li><a href="#interfaces"><i></i>Charts and A2UI interfaces</a></li>
+            <li><a href="#code"><i></i>Code editor and preview</a></li>
+          </ol>
+          <p class="rail-group">Delegate</p>
+          <ol>
+            <li><a href="#roles"><i></i>Roles and subagents</a></li>
+            <li><a href="#agents"><i></i>Agents hub and dashboards</a></li>
+            <li><a href="#skills"><i></i>Skills, memory and goals</a></li>
+          </ol>
+          <p class="rail-group">Connect</p>
+          <ol>
+            <li><a href="#mcp"><i></i>MCP servers and accounts</a></li>
+            <li><a href="#design"><i></i>Continuum Design</a></li>
+            <li><a href="#tools"><i></i>New tools on request</a></li>
+            <li><a href="#devices"><i></i>Devices and computer use</a></li>
+          </ol>
+          <p class="rail-group">Rely on it</p>
+          <ol>
+            <li><a href="#recovery"><i></i>Recovery and the tray</a></li>
+            <li><a href="#privacy"><i></i>Data and privacy</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="manual" aria-label="Continuum manual">
+        <div class="docs-empty" id="docs-empty" hidden>
+          <h2>Nothing in the manual mentions “<span data-empty-q></span>”.</h2>
+          <p>Try a feature name such as A2UI, subagents or tray, or <button type="button" class="link-button" data-clear>clear the search</button>.</p>
+        </div>
+
+        <section class="topic" id="what" aria-labelledby="what-h">
+          <h2 id="what-h">What Continuum is<a class="anchor" href="#what" aria-label="Copy link to What Continuum is">#</a></h2>
+          <p class="doc-lead">Continuum is a desktop AI agent for Windows and macOS. It runs the model you choose, works in a folder on your computer, uses tools on your behalf and saves its progress, so interrupted work picks up where it stopped.</p>
+          <p>The engine is written in Rust, and the interface is drawn by the WebView your system already has instead of a bundled browser. That keeps it small enough to leave open in the tray all day.</p>
+          <dl class="facts">
+            <div><dt>15 MB</dt><dd>The whole app.</dd></div>
+            <div><dt>&lt;40 MB</dt><dd>Memory in use while it works.</dd></div>
+            <div><dt>&lt;400</dt><dd>Tokens in the system prompt. Tools load only when a task needs them.</dd></div>
+          </dl>
+          <p>Models can come from a local server such as LM Studio, Ollama or Unsloth Studio, or from a hosted provider. Chats, goals and memories are stored on your computer, and requests go only to the models and services you connect.</p>
+        </section>
+
+        <section class="topic" id="install" aria-labelledby="install-h">
+          <p class="where">Set up Continuum</p>
+          <h2 id="install-h">Install and set up<a class="anchor" href="#install" aria-label="Copy link to Install and set up">#</a></h2>
+          <ol class="steps">
+            <li><b>Download the installer</b> for Windows or macOS from the <a class="text-link" href="https://github.com/BuildItCode/Continuum/releases" target="_blank" rel="noopener noreferrer">releases page</a> and open it.</li>
+            <li><b>Walk through setup.</b> On first launch, <em>Set up Continuum</em> covers appearance, connecting a model provider, the main, subagent and autocomplete models, roles, optional access such as commands and computer use, devices, and whether to start in Chat or Code.</li>
+            <li><b>Start working.</b> Each choice takes effect at once. Close the app halfway and setup resumes at the same step. <em>Set up later</em> skips the rest, and every choice stays available in Settings.</li>
+          </ol>
+          <p>Provider API keys entered in Settings are kept in the system credential store, not in a file.</p>
+        </section>
+
+        <section class="topic" id="first-chat" aria-labelledby="first-chat-h">
+          <p class="where">New chat <kbd>Ctrl</kbd><kbd>N</kbd></p>
+          <h2 id="first-chat-h">Your first chat<a class="anchor" href="#first-chat" aria-label="Copy link to Your first chat">#</a></h2>
+          <figure class="shot">
+            <picture><source media="(max-width: 680px)" srcset="assets/shots/continuum-new-chat-sm.webp"><img src="assets/shots/continuum-new-chat.webp" width="2400" height="1501" loading="lazy" alt="A new chat in Continuum with suggested questions, the composer, and the Ask and folder controls below it."></picture>
+          </figure>
+          <ul class="points">
+            <li><b>Pick a folder.</b> Every chat gets its own folder inside the default workspace. Use the folder control under the composer to point it at another one. The active Git branch shows beside it.</li>
+            <li><b>Attach what it needs.</b> Drop files on the chat or use the paperclip. Images, PDF, Word, Excel, PowerPoint, audio, video and 3D models all preview before you send.</li>
+            <li><b>Address a role.</b> Start a message with <code>@</code> and a role, such as <code>@frontend</code>, to send the turn to that role.</li>
+            <li><b>Let it name itself.</b> The chat takes its first message as a title, then writes a short one after the first reply.</li>
+          </ul>
+          <h3>While a reply runs</h3>
+          <p>Messages you send wait in a queue above the composer and go out in order. <b>Steer</b> pushes a queued message into the current reply: generation restarts with the new instruction, and tools already running finish. <b>Stop response</b> cancels the run, and <b>Resume queue</b> sends what is left.</p>
+
+          <div class="turn" data-turn>
+            <h3 id="turn-h">What happens when you press Send</h3>
+            <div class="turn-track" role="tablist" aria-labelledby="turn-h">
+              <span class="turn-line" aria-hidden="true"></span>
+              <button type="button" role="tab" id="turn-t1" aria-controls="turn-p" aria-selected="true"><i></i><span>Compose</span></button>
+              <button type="button" role="tab" id="turn-t2" aria-controls="turn-p" aria-selected="false" tabindex="-1"><i></i><span>Prepare</span></button>
+              <button type="button" role="tab" id="turn-t3" aria-controls="turn-p" aria-selected="false" tabindex="-1"><i></i><span>Stream</span></button>
+              <button type="button" role="tab" id="turn-t4" aria-controls="turn-p" aria-selected="false" tabindex="-1"><i></i><span>Use tools</span></button>
+              <button type="button" role="tab" id="turn-t5" aria-controls="turn-p" aria-selected="false" tabindex="-1"><i></i><span>Stay in budget</span></button>
+              <button type="button" role="tab" id="turn-t6" aria-controls="turn-p" aria-selected="false" tabindex="-1"><i></i><span>Finish</span></button>
+            </div>
+            <div class="turn-panel" id="turn-p" role="tabpanel" aria-labelledby="turn-t1" tabindex="0">
+              <p class="turn-name" aria-hidden="true" data-turn-name>1 of 6: Compose</p>
+              <p data-step>You type a message, attach files and, if you like, address a role with <code>@</code>.</p>
+              <p data-step hidden>Before the model runs, the engine settles any action whose outcome was unknown, repairs incomplete history and resumes a paused goal.</p>
+              <p data-step hidden>The reply appears as it is written. Markdown and code are formatted while they stream.</p>
+              <p data-step hidden>Each tool call is validated and checked against the chat’s permissions. In Ask mode an approval card appears first. Results return to the model as compact evidence, not raw payloads.</p>
+              <p data-step hidden>When history outgrows the model’s window, older turns become a summary that keeps the task, your constraints and the evidence. The full transcript stays saved. Capped replies continue on their own.</p>
+              <p data-step hidden>The turn ends when the model replies without calling another tool. If you are looking at a different chat, a notification tells you.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="approvals" aria-labelledby="approvals-h">
+          <p class="where">Permission control under the composer</p>
+          <h2 id="approvals-h">Approvals<a class="anchor" href="#approvals" aria-label="Copy link to Approvals">#</a></h2>
+          <p>Each chat has a permission mode, saved with the chat.</p>
+          <dl class="modes">
+            <div><dt>Ask</dt><dd>The default. Continuum asks before workspace writes, commands, web access, browser and desktop actions, MCP calls, device use and changes to skills or tools. Nothing runs until you approve it.</dd></div>
+            <div><dt>Approve</dt><dd>Enabled tools run on their own. Only remote Git actions, such as a push or a new pull request, still ask.</dd></div>
+            <div><dt>YOLO</dt><dd>Nothing asks.</dd></div>
+          </dl>
+          <figure class="shot">
+            <picture><source media="(max-width: 680px)" srcset="assets/shots/continuum-approval-sm.webp"><img src="assets/shots/continuum-approval.webp" width="2400" height="1501" loading="lazy" alt="A Continuum chat in Ask mode showing an approval card: Allow writing a workspace file? lisbon.html, with Deny and Allow once."></picture>
+          </figure>
+          <p>A denied action goes back to the model, which can try another way. <b>Allow commands</b> and <b>Allow computer use</b> in Settings decide which tools exist at all, and the mode decides when Continuum asks. The same checks apply whether the model calls a tool directly, through a workflow or from code it wrote.</p>
+        </section>
+
+        <section class="topic" id="files" aria-labelledby="files-h">
+          <p class="where">Files page and the viewer dock</p>
+          <h2 id="files-h">Files and revisions<a class="anchor" href="#files" aria-label="Copy link to Files and revisions">#</a></h2>
+          <p>Ask for a document, deck, workbook, PDF, chart or site and Continuum writes it into the chat’s folder or saves it as an artifact. Select it in the chat to open it beside the conversation.</p>
+          <ul class="points">
+            <li><b>View.</b> The viewer handles images, PDF, Word, Excel, PowerPoint, Markdown, code, CSV, audio, video, web pages, 3D models and visualizations. Pages from a chat’s folder load their local files in a sandbox without network access.</li>
+            <li><b>Detach.</b> <em>Open in a new window</em> gives a file its own window. <em>Move back to chat</em> returns it.</li>
+            <li><b>Revise.</b> Ask for a change, or use <em>Edit file</em> or <em>Crop image</em>. Each save becomes the one current revision everywhere, and the model is told what you changed.</li>
+            <li><b>Annotate.</b> <em>Add selection note</em> marks an area, a line or a text range and sends it as a message. The mark stays on the file until a reply answers it.</li>
+          </ul>
+          <p>The <b>Files</b> page lists everything Continuum made across all chats, with search and filters. Working files such as screenshots and command output stay out of it.</p>
+        </section>
+
+        <section class="topic" id="interfaces" aria-labelledby="interfaces-h">
+          <p class="where"><code>visualize</code> and <code>render_ui</code></p>
+          <h2 id="interfaces-h">Charts and A2UI interfaces<a class="anchor" href="#interfaces" aria-label="Copy link to Charts and A2UI interfaces">#</a></h2>
+          <p>Ask for a chart, diagram or illustration and Continuum saves a checked, self-contained SVG with a text description and shows it in the chat.</p>
+          <p>Ask for a form, calculator, simulation or dashboard and it draws a live interface in the message using <b>A2UI</b>, an open format that describes an interface as data. Continuum renders it with its own controls, so it matches the app and runs no code of its own.</p>
+          <blockquote class="ask">“Make me a budget planner for a weekend in Lisbon with sliders for nights and dinners.”</blockquote>
+          <ul class="points">
+            <li>Pressing a button in the interface sends what you entered as your next message.</li>
+            <li>Interfaces update in place as the conversation goes on.</li>
+            <li>Charts offer <em>Show table</em> and can be read with the keyboard.</li>
+            <li>External images and media load only after you choose <em>Load from…</em>.</li>
+          </ul>
+        </section>
+
+        <section class="topic" id="code" aria-labelledby="code-h">
+          <p class="where">Code editor in the rail</p>
+          <h2 id="code-h">Code editor and preview<a class="anchor" href="#code" aria-label="Copy link to Code editor and preview">#</a></h2>
+          <p>Start from <em>New project</em>, <em>Open folder</em> or <em>Clone from Git</em>. Files open in tabs. Language servers start the first time you open a supported language, and Continuum downloads a verified one when it is not installed. Quick open, workspace search, symbol outline, go to definition, find references and rename are all there.</p>
+          <ul class="points">
+            <li><b>Ask about code.</b> <em>Comment on selection</em>, <em>Explain this</em> and <em>Optimize code</em> send the selection, unsaved edits included, to the project’s chat.</li>
+            <li><b>Review edits.</b> In Ask mode, changes from the project chat arrive as a diff with <em>Approve</em> and <em>Dismiss</em> on each block. <em>Apply approved</em> saves them.</li>
+            <li><b>Move safely.</b> Drag or rename a file and <em>Move and fix imports</em> has the assistant update every usage.</li>
+            <li><b>Run and commit.</b> <em>Run project</em> starts it and opens the preview. Long commands get their own terminal tab. <em>Git actions</em> stages, commits, pulls and pushes.</li>
+            <li><b>Autocomplete.</b> Choose an autocomplete model and suggestions appear inline. <kbd>Tab</kbd> accepts them.</li>
+          </ul>
+          <h3>Build from an intent file</h3>
+          <ol class="steps">
+            <li>Create <code>intent.md</code> with <em>New intent file</em>.</li>
+            <li>Fill in <b>Behavior</b>, <b>Constraints</b> and <b>Acceptance examples</b>.</li>
+            <li>Choose <em>Build</em>. The assistant flags anything ambiguous or conflicting on the line it comes from.</li>
+            <li>Clarify those lines and build again. Edits follow the chat’s permission mode.</li>
+          </ol>
+          <h3>Project preview</h3>
+          <p>Enter an HTML path or a local URL such as <code>http://localhost:5173</code>. You and the agent look at the same live page. Switch between desktop, tablet and phone sizes, use <em>Select areas</em> and <em>Add to message</em> to point at something, or <em>Compare</em> it against a reference image to see the differences.</p>
+        </section>
+
+        <section class="topic" id="roles" aria-labelledby="roles-h">
+          <p class="where">Settings → Roles</p>
+          <h2 id="roles-h">Roles and subagents<a class="anchor" href="#roles" aria-label="Copy link to Roles and subagents">#</a></h2>
+          <p><b>Roles</b> such as Backend, Frontend, Design, QA and Research, or ones you add, each have their own model, instructions and allowed skills. A turn uses a role when your message starts with <code>@role</code>, or when the main agent hands part of its work to one.</p>
+          <p>With a subagent model chosen, the main agent can split work into <b>parallel subagents</b>:</p>
+          <ol class="steps">
+            <li>It sends up to four independent tasks at once. Each worker starts fresh, in a private copy of only the files listed for it.</li>
+            <li>Workers share four slots across the app, have three minutes per batch and up to 32 tool calls each.</li>
+            <li>The main agent reads each report, runs its own checks and accepts or rejects every worker. Accepting needs evidence from a passing check.</li>
+            <li>It applies the accepted changes itself. Stopping the chat cancels the batch and discards unfinished work.</li>
+          </ol>
+        </section>
+
+        <section class="topic" id="agents" aria-labelledby="agents-h">
+          <p class="where">Agents hub in the rail</p>
+          <h2 id="agents-h">Agents hub and dashboards<a class="anchor" href="#agents" aria-label="Copy link to Agents hub and dashboards">#</a></h2>
+          <p class="doc-lead">Connect an agent server and its agents join the Agents hub. Continuum talks to them over <b>A2A</b>, the open agent-to-agent protocol, or over <b>MCP</b> when that is what the server offers.</p>
+          <p>Ordinary MCP servers stay tools for your chats and don’t appear in the hub.</p>
+          <h3>Hand work over from a chat</h3>
+          <ol class="steps">
+            <li>Ask a chat to give one or several agents work. Sending asks for approval like any other action, and each send carries its own ID, so a send whose outcome was lost lands only once.</li>
+            <li>A background job watches the tasks, every 5 seconds by default, while you keep talking.</li>
+            <li>When an agent asks a question or every task is done, the chat continues on its own. Jobs still running when Continuum closes resume at the next start.</li>
+          </ol>
+          <h3>Follow every task</h3>
+          <p>A connection’s <b>Overview</b> shows its agents and groups their work into <b>Needs you</b>, <b>Working</b>, <b>Queued</b> and <b>Finished</b>. Open a task for its steps, summary and files, answer its questions, or add an instruction. Task files open in the viewer, save to the agent’s folder on the Files page, or download. The hub refreshes every 10 seconds while it is open.</p>
+          <h3>Custom dashboards</h3>
+          <p>Agents can publish views: A2UI interfaces whose buttons send their action back to the agent. Choose <b>New view</b> while an agent is open and the main model designs a dashboard of that agent’s tasks and progress. The view is bound to the agent’s data, so it stays current without asking the model again.</p>
+          <p>Every version of a view is kept, up to 20, and the version menu switches between them. The bell in the rail shows what is running in chats, jobs and agents, and what finished or needs you.</p>
+        </section>
+
+        <section class="topic" id="skills" aria-labelledby="skills-h">
+          <p class="where">Settings → Skills</p>
+          <h2 id="skills-h">Skills, memory and goals<a class="anchor" href="#skills" aria-label="Copy link to Skills, memory and goals">#</a></h2>
+          <dl class="modes">
+            <div><dt>Skills</dt><dd>Reusable procedures. Create one in Settings, import a <code>SKILL.md</code>, a folder or a <code>.skill</code> archive, or drop one into a chat. A skill loads when a message matches its description.</dd></div>
+            <div><dt>Memory</dt><dd>Continuum keeps useful facts and recalls the relevant ones later. Decisions confirmed across several chats move to a global memory that records where they came from.</dd></div>
+            <div><dt>Groups</dt><dd><em>Make into group</em> puts related chats in one folder with one shared memory. Each project in the code editor has its own group.</dd></div>
+            <div><dt>Goals</dt><dd>Multi-step work is tracked as a goal with tasks. A task counts as done only with evidence, and a goal paused by an error resumes on the next run.</dd></div>
+          </dl>
+        </section>
+
+        <section class="topic" id="mcp" aria-labelledby="mcp-h">
+          <p class="where">Settings → MCP servers</p>
+          <h2 id="mcp-h">MCP servers and accounts<a class="anchor" href="#mcp" aria-label="Copy link to MCP servers and accounts">#</a></h2>
+          <ol class="steps">
+            <li>Choose <em>Add server</em> and pick a local program (stdio) or a remote server (Streamable HTTP).</li>
+            <li>Sign in with OAuth, paste a bearer token or name an environment variable. Tokens are stored in the system credential store and renewed when they expire.</li>
+            <li>Save and enable it. A server starts only when a chat first needs one of its tools, and the model finds those tools by name or description.</li>
+          </ol>
+          <p>A chat can also propose a new server. In Ask mode you approve it before it is saved. Chats never see tokens and never change a server you already have. The <b>Slack</b> preset walks you through creating a Slack app, then reads and sends messages as you.</p>
+          <ul class="points">
+            <li><b>GitHub and GitLab.</b> Add an account with an alias, host, username and access token. The agent can then commit, branch, push, pull, create repositories and open pull requests. Remote actions ask first, even in Approve mode.</li>
+            <li><b>Web search.</b> Use keyless search, SearXNG, Brave Search, Tavily or Exa.</li>
+            <li><b>API keys.</b> Store named keys such as <code>FAL_KEY</code>. Tools receive a key where <code>{{FAL_KEY}}</code> appears, and keys never reach the chat or the model.</li>
+          </ul>
+        </section>
+
+        <section class="topic" id="design" aria-labelledby="design-h">
+          <p class="where">Settings → MCP servers → Continuum Design</p>
+          <h2 id="design-h">Continuum Design<a class="anchor" href="#design" aria-label="Copy link to Continuum Design">#</a></h2>
+          <p>Continuum Design is a separate app with its own canvas and design files: layers, components, responsive frames and prototypes. Use it on its own, or connect it so an agent can draw and edit with you.</p>
+          <figure class="shot">
+            <picture><source media="(max-width: 680px)" srcset="assets/shots/design-editor-sm.webp"><img src="assets/shots/design-editor.webp" width="2400" height="1501" loading="lazy" alt="The Continuum Design editor with layers, artboards and an inspector."></picture>
+          </figure>
+          <ol class="steps">
+            <li>In Continuum Design, open <em>Settings → Connect an agent</em> and start its MCP server.</li>
+            <li>In Continuum, open <em>Settings → MCP servers → Continuum Design</em> and choose <em>Connect</em>.</li>
+            <li>Paste the bearer token from Design and select <em>Test</em>. The token goes to the system credential store.</li>
+            <li>Keep Design open and ask an agent in any chat to create or change a design.</li>
+          </ol>
+          <p>Both apps are on the <a class="text-link" href="https://github.com/BuildItCode/Continuum/releases" target="_blank" rel="noopener noreferrer">releases page</a>.</p>
+        </section>
+
+        <section class="topic" id="tools" aria-labelledby="tools-h">
+          <p class="where">Settings → Dynamic tools</p>
+          <h2 id="tools-h">New tools on request<a class="anchor" href="#tools" aria-label="Copy link to New tools on request">#</a></h2>
+          <blockquote class="ask">“Create a tool that generates images with fal.ai.”</blockquote>
+          <ol class="steps">
+            <li>Ask for the tool you are missing.</li>
+            <li>If the service needs a key, Continuum asks you to add it under <em>Settings → API keys</em>.</li>
+            <li>It writes and registers the tool. Tools that run code start switched off until you turn them on.</li>
+            <li>Asking for a change registers a new version. Chats use the newest, and older versions stay listed.</li>
+          </ol>
+          <p>Script tools run in an isolated subprocess with resource limits and can reach only the capabilities they declare.</p>
+        </section>
+
+        <section class="topic" id="devices" aria-labelledby="devices-h">
+          <p class="where">Settings → Devices</p>
+          <h2 id="devices-h">Devices and computer use<a class="anchor" href="#devices" aria-label="Copy link to Devices and computer use">#</a></h2>
+          <ul class="points">
+            <li><b>Devices.</b> Continuum finds Android devices, Apple simulators, cameras and serial devices, and you can add network endpoints with the ports they allow. <em>Allow</em> shares a device with every chat until you revoke it. <em>Install Appium</em> adds UI testing on Android and iOS simulators.</li>
+            <li><b>Computer use.</b> With <em>Allow computer use</em> on, the agent can list windows, take screenshots, read accessibility controls and use the real mouse and keyboard. A glowing border shows which display it is working on.</li>
+            <li><b>Commands.</b> With <em>Allow commands</em> on, the agent runs programs in the chat’s folder. Long-running ones get their own terminal tab you can watch and type into.</li>
+          </ul>
+        </section>
+
+        <section class="topic" id="recovery" aria-labelledby="recovery-h">
+          <p class="where">Settings → This app → Background</p>
+          <h2 id="recovery-h">Recovery and the tray<a class="anchor" href="#recovery" aria-label="Copy link to Recovery and the tray">#</a></h2>
+          <ol class="steps">
+            <li>Continuum records every change before it makes it, and settles the outcome afterwards.</li>
+            <li>If the app closes mid-run, the chat reopens with its saved progress, and continuing resumes from the recorded results.</li>
+            <li>An action whose outcome is unknown, such as a command that was still running, is checked before any retry, so nothing runs twice by mistake.</li>
+            <li>Pending subagent reviews and background jobs survive a restart too.</li>
+          </ol>
+          <p>Closing the window leaves Continuum in the system tray, or the menu bar on macOS, so chats, jobs and commands keep running. Click the icon to bring the window back, or choose <em>Quit Continuum</em> to exit.</p>
+        </section>
+
+        <section class="topic" id="privacy" aria-labelledby="privacy-h">
+          <p class="where">Stored on this computer</p>
+          <h2 id="privacy-h">Data and privacy<a class="anchor" href="#privacy" aria-label="Copy link to Data and privacy">#</a></h2>
+          <ul class="points">
+            <li>Chats, goals, action journals and memories live in a local database in the app’s data folder, with artifacts and attachments beside them.</li>
+            <li>API keys, Git tokens, MCP tokens and search keys stay in the system credential store and are used only for the connection they belong to.</li>
+            <li>The model receives only what a turn needs. Images go only to models that can see, and each subagent sees only the files listed for it.</li>
+            <li>Deleting a chat removes its transcript, goal, journal, local memory and attachments. Files in its folder and decisions already in the global memory are kept.</li>
+          </ul>
+        </section>
+
+        <section class="docs-end" aria-labelledby="end-h">
+          <h2 id="end-h">Ready when you are.</h2>
+          <p>Free for Windows and macOS. Bring your own model.</p>
+          <div class="docs-end-actions">
+            <a class="button" href="https://github.com/BuildItCode/Continuum/releases" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5"/></svg>Download Continuum</a>
+            <a class="button button-quiet" href="index.html">Back to the story</a>
+          </div>
+        </section>
+      </article>
+    </div>
   </main>
-  <aside class="docs-on-this-page" aria-label="Current reading position"><p>READING NOW</p><a id="docs-reading-title" href="#what">Meet Continuum</a><div class="docs-reading-track" aria-hidden="true"><span id="docs-reading-progress"></span></div><span id="docs-reading-label">01 / 12</span><div class="docs-help"><span>MAKE IT YOURS</span><p>Ready to put an idea to work?</p><a href="index.html#download">Get Continuum ↗</a></div></aside>
-</div>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="index.html#top"><svg class="brand-mark" viewBox="0 0 40 30" aria-hidden="true"><path d="M20 15C15 6 4 4 4 15s11 9 16 0 16-11 16 0-11 9-16 0"/></svg>continuum</a>
+      <nav aria-label="Footer"><a href="index.html">Home</a><a href="https://github.com/BuildItCode/OmniStack" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:build.it.code@gmail.com?subject=Continuum%20support">Get in touch</a></nav>
+      <div class="accent-picker" role="group" aria-label="Accent colour, the same four the app offers">
+        <span>Accent</span>
+        <button type="button" data-accent="deep-blue" aria-label="Deep blue" aria-pressed="true"></button>
+        <button type="button" data-accent="violet" aria-label="Violet" aria-pressed="false"></button>
+        <button type="button" data-accent="teal" aria-label="Teal" aria-pressed="false"></button>
+        <button type="button" data-accent="warm-orange" aria-label="Warm orange" aria-pressed="false"></button>
+      </div>
+      <p>© 2026 Continuum. Always a work in progress.</p>
+    </div>
+  </footer>
 </body>
 </html>
